@@ -1,0 +1,3 @@
+$ docker compose exec -T logtools bash -lc mkdir -p /tmp/empty-logs; bash /app/scripts/log-collector.sh -s /tmp/empty-logs -o /data/processed
+ERROR: tidak ada file .log di /tmp/empty-logs
+exit=1

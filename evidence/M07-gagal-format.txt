@@ -1,0 +1,7 @@
+$ docker compose exec -T logtools bash -lc rm -rf /tmp/bad-logs /tmp/out-bad; mkdir -p /tmp/bad-logs; printf "%s\n" "2026-12-06T10:00:00 INFO app ok" "ini bukan format log" "2026-12-06T10:00:01 FATAL app level salah" > /tmp/bad-logs/bad.log; bash /app/scripts/log-collector.sh -s /tmp/bad-logs -o /tmp/out-bad; echo "exit-collector=$?"; ls /tmp/out-bad 2>&1 | head -n1
+ERROR: format tidak valid di /tmp/bad-logs/bad.log baris 2: ini bukan format log
+ERROR: format tidak valid di /tmp/bad-logs/bad.log baris 3: 2026-12-06T10:00:01 FATAL app level salah
+ERROR: 2 baris tidak valid; collector dibatalkan
+exit-collector=1
+ls: cannot access '/tmp/out-bad': No such file or directory
+exit=0

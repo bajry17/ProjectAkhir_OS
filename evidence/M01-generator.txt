@@ -1,0 +1,5 @@
+$ docker compose exec -T logtools bash /app/scripts/log-generator.sh
+Dibuat: /data/sample-logs/app.log (40 baris)
+Dibuat: /data/sample-logs/auth.log (40 baris)
+Dibuat: /data/sample-logs/system.log (40 baris)
+exit=0
