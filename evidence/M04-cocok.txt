@@ -1,0 +1,6 @@
+$ bash -c for L in INFO WARN ERROR CRITICAL; do echo "$L: total=$(wc -l < data/processed/$L/$L.log) salah=$(awk -v l=$L "\$2!=l" data/processed/$L/$L.log | wc -l)"; done
+INFO: total=67 salah=0
+WARN: total=30 salah=0
+ERROR: total=10 salah=0
+CRITICAL: total=13 salah=0
+exit=0

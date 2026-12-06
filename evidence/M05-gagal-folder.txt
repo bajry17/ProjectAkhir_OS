@@ -1,0 +1,3 @@
+$ docker compose exec -T logtools bash /app/scripts/log-collector.sh -s /folder/tidak/ada -o /data/processed
+ERROR: folder sumber tidak ditemukan: /folder/tidak/ada
+exit=1
