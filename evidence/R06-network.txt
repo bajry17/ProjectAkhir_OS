@@ -1,0 +1,3 @@
+$ docker network inspect sysguard_sysguard-net -f {{.Driver}}
+bridge
+exit=0

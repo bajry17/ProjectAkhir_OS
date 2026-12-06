@@ -1,0 +1,21 @@
+name: sysguard
+services:
+  logtools:
+    build: .
+    image: sysguard-logtools:1.0
+    container_name: sysguard-logtools
+    init: true
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app
+    command: ["bash", "-c", "echo sysguard-logtools siap pada $$(date -Is); exec sleep infinity"]
+    cpus: ${CPU_LIMIT:-0.5}
+    mem_limit: ${MEM_LIMIT:-256m}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [sysguard-net]
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./data:/data
+networks:
+  sysguard-net:
+    driver: bridge

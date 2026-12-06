@@ -1,0 +1,41 @@
+$ docker compose config
+name: sysguard
+services:
+  logtools:
+    build:
+      context: /home/raihan/ProjectAkhir_OS
+      dockerfile: Dockerfile
+    cap_drop:
+      - ALL
+    cpus: 0.5
+    command:
+      - bash
+      - -c
+      - echo sysguard-logtools siap pada $$(date -Is); exec sleep infinity
+    container_name: sysguard-logtools
+    image: sysguard-logtools:1.0
+    init: true
+    mem_limit: "268435456"
+    networks:
+      sysguard-net: null
+    security_opt:
+      - no-new-privileges:true
+    user: 1000:1000
+    volumes:
+      - type: bind
+        source: /home/raihan/ProjectAkhir_OS/scripts
+        target: /app/scripts
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /home/raihan/ProjectAkhir_OS/data
+        target: /data
+        bind:
+          create_host_path: true
+    working_dir: /app
+networks:
+  sysguard-net:
+    name: sysguard_sysguard-net
+    driver: bridge
+exit=0

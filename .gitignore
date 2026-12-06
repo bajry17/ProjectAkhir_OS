@@ -1,0 +1,11 @@
+.env
+*.pem
+*.key
+id_*
+sysguard_allowed
+sysguard_denied
+data/processed/*
+data/archives/*
+data/recovery/*
+data/corruption-test/*
+!data/*/.gitkeep

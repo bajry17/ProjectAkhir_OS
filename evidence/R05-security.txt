@@ -1,0 +1,23 @@
+$ bash -c 
+echo "--- privileged ---";  docker inspect -f "Privileged={{.HostConfig.Privileged}}" sysguard-logtools
+echo "--- docker.sock ---"; docker inspect sysguard-logtools | grep -c docker.sock
+echo "--- ports ---";       docker inspect -f "{{json .NetworkSettings.Ports}}" sysguard-logtools
+echo "--- sshd ---";        docker compose exec -T logtools bash -c "command -v sshd || echo sshd-tidak-ada"
+echo "--- mounts ---";      docker inspect -f "{{range .Mounts}}{{.Type}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}" sysguard-logtools
+echo "--- network ---";     docker network ls | grep sysguard
+
+--- privileged ---
+Privileged=false
+--- docker.sock ---
+0
+--- ports ---
+{}
+--- sshd ---
+sshd-tidak-ada
+--- mounts ---
+bind /home/raihan/ProjectAkhir_OS/data -> /data rw=true
+bind /home/raihan/ProjectAkhir_OS/scripts -> /app/scripts rw=false
+
+--- network ---
+bf6e97e27b8f   sysguard_sysguard-net     bridge    local
+exit=0

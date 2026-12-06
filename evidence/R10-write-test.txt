@@ -1,0 +1,3 @@
+$ docker compose exec -T logtools bash -c touch /data/processed/.w && rm /data/processed/.w && echo bisa-tulis
+bisa-tulis
+exit=0

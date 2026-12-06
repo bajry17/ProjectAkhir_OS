@@ -1,0 +1,6 @@
+$ docker compose up -d
+ Container sysguard-logtools  Recreate
+ Container sysguard-logtools  Recreated
+ Container sysguard-logtools  Starting
+ Container sysguard-logtools  Started
+exit=0
